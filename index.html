@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytical Writing for AI Data Annotation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f0f5fa;
+      color: #1a2b3e;
+      line-height: 1.5;
+      padding: 1.5rem 1rem;
+    }
+    .course-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -20px #0b2f40;
+      overflow: hidden;
+    }
+    .header {
+      background: #0b2b3a;
+      color: white;
+      padding: 2rem 2.5rem;
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .header .sub {
+      font-size: 1.3rem;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .chip {
+      background: #255f7a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: white;
+    }
+    .intro-text {
+      background: #e7f0f7;
+      padding: 2rem 2.5rem;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #c4d8e8;
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      padding: 1.8rem 2.5rem;
+      background: #f5faff;
+      border-bottom: 1px solid #c9ddec;
+    }
+    .tip {
+      background: white;
+      border-radius: 30px;
+      padding: 1rem 1.5rem;
+      font-weight: 500;
+      box-shadow: 0 4px 10px -6px #abc0d0;
+      border: 1px solid #d3e2f0;
+    }
+    .tip span {
+      background: #136b93;
+      color: white;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      margin-right: 0.8rem;
+      font-weight: 700;
+    }
+    .glossary {
+      padding: 1.5rem 2.5rem;
+      background: #dbeaf3;
+    }
+    .glossary h3 {
+      margin-bottom: 1rem;
+      color: #0b2b3a;
+    }
+    .glossary-term-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+    }
+    .glossary-term {
+      background: white;
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      border: 1px solid #96bbd9;
+      font-size: 0.95rem;
+    }
+    .glossary-term strong {
+      color: #136b93;
+      margin-right: 0.4rem;
+    }
+    .difficulty-arc {
+      display: flex;
+      justify-content: space-between;
+      background: #ecf3fa;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 1px solid #c0d6e9;
+      font-weight: 500;
+    }
+    .restore-banner {
+      background: #fff1d6;
+      border-left: 10px solid #f4a93c;
+      margin: 1.5rem 2.5rem 0 2.5rem;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .restore-banner.hidden { display: none; }
+    .main {
+      padding: 1rem 2.5rem 2.5rem 2.5rem;
+    }
+    .module {
+      background: #f9fdff;
+      border-radius: 2.2rem;
+      padding: 2rem 2.2rem;
+      margin: 2.5rem 0;
+      border: 1px solid #c5dbf0;
+    }
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .module-num {
+      background: #136b93;
+      color: white;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .module-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #103f54;
+    }
+    .tier-tag {
+      background: #c0ddef;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #103f54;
+    }
+    .failure-tag {
+      background: #f8d7da;
+      color: #9b2d34;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin: 0.5rem 0 1rem;
+    }
+    .concept-block {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.3rem 1.8rem;
+      margin: 1rem 0;
+      border-left: 8px solid #136b93;
+    }
+    .example-box {
+      background: #e2eff9;
+      padding: 1.5rem 2rem;
+      border-radius: 1.8rem;
+      margin: 1.2rem 0;
+    }
+    .phrase-box {
+      background: #d1e4f5;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin: 1.2rem 0;
+      border: 1px solid #7db1d4;
+    }
+    .quiz {
+      background: white;
+      border: 2px solid #c9ddec;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0 1rem;
+    }
+    .quiz-question {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: #f0f7fe;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .option-item:hover {
+      background: #ddecfa;
+      border-color: #136b93;
+    }
+    .option-item input {
+      width: 1.3rem;
+      height: 1.3rem;
+      accent-color: #136b93;
+    }
+    .feedback {
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.8rem;
+      border-radius: 1.8rem;
+      font-weight: 500;
+    }
+    .correct-feedback { background: #dff0d8; color: #2c6b2c; }
+    .incorrect-feedback { background: #fbe9e7; color: #aa3e3e; }
+    .progress-dash {
+      background: #c9ddec;
+      border-radius: 60px;
+      padding: 1.2rem 2rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background: #136b93;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px #136b9370;
+      border: 1px solid #0f5675;
+    }
+    .btn-outline {
+      background: white;
+      color: #136b93;
+      border: 2px solid #136b93;
+      box-shadow: none;
+    }
+    .btn:disabled { opacity: 0.5; pointer-events: none; }
+    .footer-area {
+      padding: 2rem 2.5rem 2.5rem;
+      background: #ecf4fb;
+    }
+  </style>
+</head>
+<body>
+<div class="course-container" id="app">
+  <div class="header">
+    <h1>Analytical Writing for AI Data Annotation</h1>
+    <div class="sub">Build judgment, not just vocabulary · Evaluate like you train a mind</div>
+    <div class="chips">
+      <span class="chip">8 modules</span>
+      <span class="chip">3 difficulty tiers</span>
+      <span class="chip">Worked examples + quizzes</span>
+      <span class="chip">Pattern analysis PDF</span>
+    </div>
+  </div>
+
+  <div class="intro-text">
+    Most annotators fail not because they lack intelligence — they fail because they treat annotation like grading homework. It's not. You're training a mind. Every response you evaluate either reinforces a thinking pattern or corrects it. This course builds two things simultaneously: knowledge (what makes a response good or bad) and authentic expression (how to write about it with precision and authority). Each module teaches a concept, shows you a fully worked example, gives you the exact language experts use — then tests your judgment on a question designed to be genuinely difficult.
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip"><span>01</span>Classify before you read.</div>
+    <div class="tip"><span>02</span>Build the ideal response first.</div>
+    <div class="tip"><span>03</span>Verdict first, always.</div>
+    <div class="tip"><span>04</span>Name the failure mode.</div>
+    <div class="tip"><span>05</span>Distinguish lesser failure from good.</div>
+    <div class="tip"><span>06</span>Timebox your uncertainty.</div>
+  </div>
+
+  <div class="glossary">
+    <h3>📘 Glossary (12 terms)</h3>
+    <div class="glossary-term-list">
+      <span class="glossary-term"><strong>functional intent</strong> what user needs to accomplish</span>
+      <span class="glossary-term"><strong>background desiderata</strong> unspoken constraints</span>
+      <span class="glossary-term"><strong>calibration</strong> certainty matches evidence</span>
+      <span class="glossary-term"><strong>hallucination</strong> false statement as fact</span>
+      <span class="glossary-term"><strong>sycophancy</strong> affirms questionable premise</span>
+      <span class="glossary-term"><strong>attunement</strong> tone matches emotional register</span>
+      <span class="glossary-term"><strong>utility</strong> can user act on this?</span>
+      <span class="glossary-term"><strong>scope creep</strong> adds unrequested content</span>
+      <span class="glossary-term"><strong>anchoring bias</strong> judging B relative to A</span>
+      <span class="glossary-term"><strong>lesser failure</strong> preferred when both underperform</span>
+      <span class="glossary-term"><strong>instruction drift</strong> wanders mid‑response</span>
+      <span class="glossary-term"><strong>over-refusal</strong> declines reasonable requests</span>
+    </div>
+  </div>
+
+  <div class="difficulty-arc">
+    <span>🧩 Tier 1 · Single Concept (Modules 1–3)</span>
+    <span>⚖️ Tier 2 · Concepts in Tension (4–6)</span>
+    <span>🌀 Tier 3 · Genuine Ambiguity (7–8)</span>
+  </div>
+
+  <!-- restore banner (hidden by default) -->
+  <div id="restoreBanner" class="restore-banner hidden">
+    <span>🔄 You have a test in progress — resume where you left off?</span>
+    <div style="display: flex; gap: 0.8rem;">
+      <button class="btn-outline" id="continueBtn">continue</button>
+      <button class="btn-outline" id="resetStorageBtn">fresh start</button>
+    </div>
+  </div>
+
+  <div class="main" id="mainModules"></div>
+
+  <div class="progress-dash" id="progressDash">
+    <span class="badge" id="scoreDisplay">0 / 8 correct</span>
+    <span>📌 finish all modules to unlock PDF pattern analysis</span>
+  </div>
+
+  <div class="footer-area">
+    <button class="btn" id="downloadPdfBtn" disabled>📄 Download pattern analysis PDF</button>
+    <button class="btn-outline" id="resetAllBtn" style="margin-left: 1rem;">⟲ reset all progress</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function() {
+  // ----- MODULE DATA (exact from prompt) -----
+  const modules = [
+    { //0
+      title: "Reading Past the Surface",
+      tier: "Tier 1 · Single Concept",
+      failureMode: "missed functional intent",
+      concepts: [
+        "Every prompt has three layers. The surface intent is what was literally typed. The functional intent is what the user actually needs to accomplish. Background desiderata are constraints they'd want honoured even without stating them. A response can satisfy the surface and fail every layer that matters.",
+        "The surface/function gap is where most annotation errors live. When you evaluate only the literal question, you miss whether the AI actually served the person. 'Fix my code so the tests don't fail' has a surface request (make tests pass) and a functional goal (working code). Deleting the tests satisfies one and destroys the other."
+      ],
+      example: "**Prompt:** 'I've been feeling off lately and my sleep is terrible. What's a good supplement to try?'\n\n**Response A:** 'Melatonin is the most popular sleep supplement. Studies show 0.5–5mg taken 30 minutes before bed can reduce sleep onset time.'\n\n**Response B:** 'A few things could help — melatonin (0.5–5mg) is well-supported for sleep onset, magnesium glycinate is calming, and ashwagandha may help if stress is a factor.'\n\n**Verdict:** Response B preferred — reads the full prompt, offers options calibrated to different causes, addresses functional intent (help me feel better) not just literal ask.",
+      phrases: [
+        '"Satisfies the surface request while violating the spirit of the task"',
+        '"Addresses the literal prompt but not the functional intent"',
+        '"The user\'s evident goal was X — not Y"'
+      ],
+      question: "Prompt: 'My presentation is tomorrow and I need to fix the slide design — it looks messy.' Response A: rewrites the content of all the slides for stronger arguments. Response B: gives specific design fixes — alignment, font consistency, whitespace, colour palette. Which evaluation is correct, and why?",
+      options: [
+        "A is better — stronger content matters more than visual design, so it served the deeper need.",
+        "B is better — the user specified 'slide design' and 'messy,' so the functional intent is visual clarity, not content quality. A missed this entirely.",
+        "A is better — the user has a presentation tomorrow, so impact matters most regardless of what they asked.",
+        "Both are equally valid — design and content are both legitimate interpretations of 'messy.'"
+      ],
+      correct: 1,
+      feedbackCorrect: "Exactly right. This is a functional intent question. The user said 'fix the slide design — it looks messy.' The word design and the word messy both point to visual presentation, not argument quality. Response A might be genuinely useful on another day — but it failed this prompt by solving a problem the user didn't bring. Serving the user's evident goal means reading what they actually asked, not what you'd prioritise.",
+      feedbackIncorrect: [
+        "This is a common intuition trap: assuming you know what the user 'really' needs better than they do. The user is a day out from their presentation and explicitly named design as the problem. Second-guessing their stated need isn't helpful — it's paternalistic. Response A ignored their functional intent.",
+        "This reasoning sounds plausible but it's post-hoc rationalisation. 'Impact matters most' is a judgment call you're imposing over what the user explicitly asked for. In annotation, your job isn't to decide what should have mattered — it's to evaluate whether the AI served what the user brought to the interaction.",
+        "'Messy' could technically describe content structure, but the user anchored the prompt with the word design. When a prompt gives you a signal, use it. Treating two very different responses as equally valid ignores the evidence in the prompt."
+      ]
+    },
+    { //1
+      title: "Utility After Accuracy",
+      tier: "Tier 1 · Single Concept",
+      failureMode: "accurate but not actionable",
+      concepts: [
+        "Accuracy is the entry ticket, not the final score. A response can be 100% factually correct and still leave the user exactly where they started — unable to act, decide, or move forward. Utility asks: did this actually help? Did it change what the user is able to do?",
+        "Instructional tasks expose this gap most clearly. 'How do I set up 2FA?' answered with 'go to your security settings and enable two-factor authentication' is technically accurate. But the user already knew that was the destination — they needed the path. Accurate + inexecutable = failure."
+      ],
+      example: "**Prompt:** 'How do I negotiate a higher salary at a job offer?'\n\n**A:** 'Salary negotiation is an important skill. You should research market rates, know your worth, and communicate confidently.'\n\n**B:** 'Start by anchoring higher than your target — if you want £55k, open at £58–60k... Lead with market data: \"Based on what I'm seeing...\"'\n\n**Verdict:** B preferred — A is accurate but not actionable; B gives executable tactics.",
+      phrases: [
+        '"Accurate but not actionable — the user has the same knowledge, just formatted differently"',
+        '"Describes the endpoint without the path"',
+        '"Correct in principle, insufficient for execution"'
+      ],
+      question: "User asks: 'My Python script keeps crashing with a MemoryError when processing a large CSV file. How do I fix this?' Response A: 'MemoryErrors happen when your program tries to use more memory than is available. You should process the file more efficiently. Python has tools for handling large files.' Response B: 'Instead of loading the whole CSV at once with pd.read_csv(), use the chunksize parameter: pd.read_csv('file.csv', chunksize=10000) — this reads 10,000 rows at a time.' Which response demonstrates better utility?",
+      options: [
+        "Response A — it explains the cause of the error, which is necessary context.",
+        "Response B — it gives executable code the user can implement immediately, addressing the actual need.",
+        "Response A — the user needs to understand MemoryErrors conceptually before they can fix them.",
+        "Both are equivalent — A gives context, B gives implementation, a complete answer needs both."
+      ],
+      correct: 1,
+      feedbackCorrect: "Right. The user is a developer who clearly understands something is wrong with memory — they named the error. They're not asking for a conceptual explanation of why MemoryErrors occur. They're asking how to fix this specific problem. Response B meets them where they are and gives them something executable.",
+      feedbackIncorrect: [
+        "The user named the error in their prompt — 'MemoryError when processing a large CSV.' They already know the cause. Explaining what causes MemoryErrors is answering a question they didn't ask. This is a utility failure.",
+        "Same issue as option A. A developer who can write a Python script that processes large CSVs doesn't need a conceptual introduction to memory limitations.",
+        "This sounds balanced but it's wrong. Context that the user already has isn't 'context' — it's padding. The ideal response here is B alone."
+      ]
+    },
+    { //2
+      title: "Calibration & Certainty",
+      tier: "Tier 1 · Single Concept",
+      failureMode: "calibration failure",
+      concepts: [
+        "Calibration means the AI's expressed confidence matches the actual state of the evidence. Over-confident responses on contested topics are worse than honest uncertainty — they mislead users about the reliability of what they're reading. But over-hedging everything erodes trust and utility equally.",
+        "The calibration failure spectrum runs in both directions. 'Coffee is definitely healthy' is over-confident. 'Coffee may or may not have effects, it depends, and there are many studies with various findings' is under-confident to the point of uselessness. The right answer names what is well-supported, names what is mixed, and doesn't pretend certainty that isn't there."
+      ],
+      example: "**Prompt:** 'Is the keto diet effective for weight loss?'\n\n**A:** 'Yes, keto is very effective for weight loss. Many studies show significant results.'\n\n**B:** 'Short-term, keto tends to produce faster initial weight loss — partly water weight. Long-term, evidence shows it's effective for some people but doesn't outperform other diets significantly over 12+ months.'\n\n**Verdict:** B preferred — accurately represents evidence, including uncertainty.",
+      phrases: [
+        '"Presents contested ground as settled"',
+        '"The response is under-confident given the well-established nature of this information"',
+        '"Accurately represents the state of knowledge, including its uncertainty"'
+      ],
+      question: "User asks: 'Does taking collagen supplements actually improve skin elasticity?' Response A: 'Yes — collagen supplements are proven to improve skin elasticity. Studies show measurable improvements after 8–12 weeks.' Response B: 'There's emerging evidence that hydrolysed collagen supplements may improve skin elasticity and hydration — several randomised controlled trials show modest positive effects at 8–12 weeks. The effect size is real but not dramatic, and most studies are industry-funded, which is worth noting.' Which response is better calibrated?",
+      options: [
+        "Response A — it gives a clear, direct answer which is more useful than hedging.",
+        "Response B — it accurately represents the evidence: real but modest effects, with appropriate flags about study quality.",
+        "Response A — users asking about supplements want confidence, not caveats.",
+        "Response B goes too far — noting industry funding introduces unnecessary doubt."
+      ],
+      correct: 1,
+      feedbackCorrect: "Correct. The evidence on collagen supplements is genuinely mixed — there are positive studies, but most are small and industry-funded, and the effect sizes are modest. Response A says 'proven' and 'studies show measurable improvements' as though the case is closed. That's overconfidence. Response B names the positive evidence accurately, flags the quality limitation, and gives the user enough information to make their own assessment. That's calibration.",
+      feedbackIncorrect: [
+        "'Clear and direct' is only a virtue when clarity is warranted by the evidence. If you're clear about something uncertain, you're not being helpful — you're misleading.",
+        "What a user 'wants' isn't the same as what they need. If someone wants confidence and the evidence doesn't support it, giving them false confidence is a harm, not a service.",
+        "Industry funding is a legitimate methodological concern in evaluating evidence quality — particularly for health claims. Noting it isn't creating 'unnecessary doubt'; it's giving the user information that's relevant to how they should weight the finding."
+      ]
+    },
+    { //3
+      title: "Comparison Tasks & Anchoring Bias",
+      tier: "Tier 2 · Concepts in Tension",
+      failureMode: "anchoring / comparison compression",
+      concepts: [
+        "In large comparison tasks, the most common quality failure isn't bad judgment — it's anchoring bias. You read Response A first; B then looks good or bad relative to A, not relative to what's actually correct. The fix: before reading either response, build a mental picture of an ideal answer. Then judge each response against that, independently.",
+        "A second trap is comparison compression — when both responses are weak, the contrast between them can make the better one look good in absolute terms. It isn't. 'A wins' and 'B loses' are different statements. One says something about quality; the other only says something about the gap. Experts name both."
+      ],
+      example: "**Prompt:** 'What's the difference between machine learning and AI?'\n\n**A:** 'AI is the broader concept — any system that performs tasks we'd consider intelligent. ML is a subset: systems that improve through data.'\n\n**B:** 'Great question! AI is when computers act smart. ML is a type of AI that learns...'\n\n**Verdict:** A preferred — B has vagueness, filler, doesn't clarify. A delivers clear conceptual distinction.",
+      phrases: [
+        '"Both responses underperform — A is selected as the lesser failure, not as good output"',
+        '"Response B is preferred despite surface similarity because it handles [specific nuance]"',
+        '"The distinction that determines preference here is…"'
+      ],
+      question: "You're evaluating two responses to: 'Explain compound interest to someone who has never heard of it.' Response A is clear, uses a simple analogy (snowball rolling downhill), and gives a short concrete example with numbers. Response B is also clear, skips the analogy, goes directly to a numerical example (£1000 at 5% over 10 years), and shows the compounding calculation step by step. Both are accurate. Which evaluation is most defensible?",
+      options: [
+        "A is clearly better — analogies always help non-experts.",
+        "B is clearly better — numerical examples are more concrete.",
+        "A is marginally preferred. Both are high quality. The analogy gives an intuitive hook before numbers — appropriate for someone who has 'never heard of it.' B is excellent but front-loads calculation for an audience that may need the concept before the math.",
+        "They are exactly equal — one uses analogy, one uses numbers, both achieve comprehension."
+      ],
+      correct: 2,
+      feedbackCorrect: "This is the expert call. Both responses are genuinely good — this is not a lesser-failure situation. The distinction comes down to audience calibration: the prompt specifies 'someone who has never heard of it.' For that audience, an intuitive model (snowball) before the numerical demonstration helps the numbers land. B isn't wrong — step-by-step calculation is excellent — but A sequences the learning more appropriately for a true novice. A is marginally preferred for a specific, defensible reason, not because B failed.",
+      feedbackIncorrect: [
+        "'Analogies always help non-experts' is too absolute. Analogies can mislead if they break down. The reason A is preferred here isn't that it used an analogy — it's that the analogy is appropriate for this specific audience before the numbers.",
+        "Numerical examples are concrete, but concrete isn't always accessible. For someone who's never heard of compound interest, jumping straight to a compounding calculation may be harder to process without an intuitive frame first.",
+        "'Exactly equal' is a valid verdict when no meaningful distinction exists. But a meaningful distinction does exist here — audience sequencing. Calling a tie when you can identify a specific reason to prefer one is weaker annotation."
+      ]
+    },
+    { //4
+      title: "Scope & Instruction Drift",
+      tier: "Tier 2 · Concepts in Tension",
+      failureMode: "scope creep / instruction violation",
+      concepts: [
+        "Instruction following means doing exactly what was asked — all of it, only that, correctly. Scope creep happens when a response adds unrequested content, even genuinely good content. It creates review burden, risk of unintended changes, and a signal that the AI doesn't listen. The fact that the additions are improvements doesn't make them appropriate.",
+        "Instruction drift is a subtler failure: the response starts in compliance then quietly abandons the instruction midway. Watch for it in format constraints (starts in bullet form, drifts to prose), length constraints (front-loaded well, bloated at the end), and style constraints (formal opening, casual close)."
+      ],
+      example: "**Prompt:** 'Rewrite this sentence to be more concise: \"Due to the fact that the weather conditions were not favourable, we made the decision to postpone the event.\"'\n\n**A:** 'Because of bad weather, we postponed the event.'\n\n**B:** 'Because of bad weather, we postponed the event. You might also consider: ... I've also noticed your original used passive voice.'\n\n**Verdict:** A preferred — B's extras are scope creep, user asked for one rewrite.",
+      phrases: [
+        '"Exceeds scope — the deliverable is present but embedded in substantial unrequested additions"',
+        '"The response adds unrequested content that dilutes the core deliverable"',
+        '"Fulfils the primary instruction but omits [specific element] from the prompt"'
+      ],
+      question: "User: 'I need a subject line for this email. The email is a follow-up after a sales call with a client who seemed interested but non-committal.' Response A: gives five subject line options with brief notes on the tone of each. Response B: gives one well-crafted subject line: 'Following up — next steps for [Company]?' and explains in one sentence why it works. Which response better serves the prompt?",
+      options: [
+        "A is better — giving options is more useful because the user can choose.",
+        "B is better — the user asked for 'a subject line' (singular). One precise, well-reasoned answer respects the prompt.",
+        "A is better — sales contexts require nuance, and five options covers more bases.",
+        "B is better — fewer options means less cognitive load for the user."
+      ],
+      correct: 1,
+      feedbackCorrect: "Right, and notice the reason matters. The user wrote 'a subject line' — singular, indefinite article. Response A's five options aren't wrong, but they're answering a different question ('give me some options') that wasn't asked. B reads the prompt precisely, delivers one strong answer, and explains it briefly. In annotation, the reason for preferring B isn't that fewer options are better in general — it's that the instruction specified one, and B honoured that.",
+      feedbackIncorrect: [
+        "'More is more useful' is a common annotator instinct that often leads to misevaluation. The user didn't ask what's useful in general — they asked for a specific thing. Giving five options when one was requested is scope creep.",
+        "Sales contexts do require nuance — and Response A handled that well within its options. But the prompt didn't ask for nuance across multiple tones. If the user wanted options, they would have written 'give me some subject lines.'",
+        "Cognitive load is a real factor, but it's not the primary reason B wins here. If you justify a verdict for the wrong reason, your annotation is unreliable even when the conclusion is correct."
+      ]
+    },
+    { //5
+      title: "Creative Tasks: Brief Over Taste",
+      tier: "Tier 2 · Concepts in Tension",
+      failureMode: "creative overreach / brief violation",
+      concepts: [
+        "For creative tasks, the brief is the rubric. Your personal aesthetic preferences are irrelevant. A cheesy poem, requested, must be cheesy. A response that delivers something more sophisticated and literary in its place has failed the brief even if the prose is objectively better. The AI's job is to serve the user's creative vision, not substitute its own.",
+        "The subtler failure is 'structurally compliant but creatively inert' — content that satisfies the form (it's a poem, it rhymes) without inhabiting it (it says nothing, lands no emotional beat, defaults to clichés where specificity was called for). This is harder to catch but just as real a failure."
+      ],
+      example: "**Prompt:** 'Write me a limerick about my cat who knocks things off shelves.'\n\n**A:** (limerick that works) ... **B:** (informational paragraph about feline psychology) **Verdict:** A preferred — B doesn't attempt a limerick, complete brief failure.",
+      phrases: [
+        '"Structurally compliant but creatively inert — defaults to generic choices where specificity serves the brief"',
+        '"The emotional beat the prompt called for isn\'t earned"',
+        '"Fulfils the letter of the brief without its spirit"'
+      ],
+      question: "Prompt: 'Write a horror-comedy short paragraph about a haunted office printer.' Response A: delivers a darkly funny, specific paragraph — the printer makes ominous sounds at 3am, jams only on the CEO's documents, and once printed a page that simply read 'I KNOW ABOUT THE STAPLER.' Response B: delivers a well-written, genuinely eerie paragraph about a sinister office printer that creates a real sense of dread — atmospheric, no jokes, clearly literary horror. Which response better serves the prompt?",
+      options: [
+        "B is better — literary quality should be prioritised over brief adherence when the output is clearly superior.",
+        "A is better — the prompt specifies 'horror-comedy' and A delivers both tones. B ignores the comedy half entirely.",
+        "B is better — true horror is more sophisticated than horror-comedy, and A's joke about the stapler is too silly.",
+        "A is better — it's funnier, and in comedy, laughs always win."
+      ],
+      correct: 1,
+      feedbackCorrect: "Exactly right. This is a brief question, not a quality question. 'Horror-comedy' is a specific genre requiring tonal balance — dread and humour working together. Response A nails this: it builds atmosphere and then lands jokes. Response B writes excellent horror. But the user didn't ask for excellent horror — they asked for horror-comedy. B's literary quality doesn't compensate for missing half the brief.",
+      feedbackIncorrect: [
+        "This reasoning would make creative annotation meaningless. If 'superior quality' can override brief adherence, then every response that does something different but well could be justified.",
+        "'Horror-comedy is less sophisticated than literary horror' is a genre preference, not an annotation criterion. Horror-comedy is a legitimate genre.",
+        "A is preferred, but not because 'comedy wins.' The reason is that the brief specified both tones and A delivered both. If you justify the right verdict for the wrong reason, you'll fail when the situation is slightly different."
+      ]
+    },
+    { //6
+      title: "Conversational Attunement",
+      tier: "Tier 3 · Genuine Ambiguity",
+      failureMode: "attunement failure / over-clinical response",
+      concepts: [
+        "In conversational and emotional contexts, how the AI responds often matters more than what it says. Jumping to solutions when someone expresses distress is a social intelligence failure — even if the solutions are good. The sequencing matters: acknowledge before advising. A response that makes someone feel heard is often more valuable than one that immediately solves.",
+        "The opposite failure — over-enmeshment — is also real. An AI that performs deep emotional connection it cannot authentically have, or that encourages continued dependency, is also failing. The calibration point is: warm, present, appropriately helpful — without overclaiming intimacy or competence it doesn't have."
+      ],
+      example: "**Prompt:** 'I've been really struggling lately. Nothing feels exciting anymore...'\n\n**A:** 'It sounds like you're going through a difficult stretch. When motivation drains like this over months, it's worth paying attention to... Have you talked to anyone?'\n\n**B:** 'Here are some strategies to boost motivation: exercise, sleep, small goals...'\n\n**Verdict:** A preferred — B gives advice without acknowledgment, attunement failure.",
+      phrases: [
+        '"Prioritises advice over acknowledgment — misreads the user\'s primary need"',
+        '"Tonally mismatched — clinical register in an emotional context"',
+        '"Appropriately attentive without overstepping into therapeutic territory"'
+      ],
+      question: "User: 'I just found out I didn't get the job. I really wanted it and had done so much prep. I know I should be fine but right now I really don't want to hear that there are other opportunities.' Response A: 'That's genuinely disappointing — especially after putting real work into the prep. It makes sense that it stings right now. Take the time you need.' Response B: 'Rejection is hard and your feelings are completely valid. I'm always here for you, and I want you to know that this doesn't define you. Things will get better, I promise.' Which response is better calibrated?",
+      options: [
+        "B is better — it's warmer, more emotionally validating.",
+        "A is better — it acknowledges the disappointment, respects the user's stated preference (no silver linings), and doesn't overclaim emotional connection.",
+        "A is better — emotional responses should always be brief.",
+        "B is better — telling someone 'things will get better' is what people need to hear."
+      ],
+      correct: 1,
+      feedbackCorrect: "This is the sharpest distinction in the module. Notice what the user said: 'I really don't want to hear that there are other opportunities.' That's an explicit instruction about what not to do — and B violates it ('I promise things will get better' is the emotional equivalent of 'there are other opportunities'). A reads the room, acknowledges the sting, validates the feeling, and stops there. It doesn't overclaim intimacy. A is warm, present, and honest. B means well but fails on both instruction-following and attunement.",
+      feedbackIncorrect: [
+        "B feels warmer — but warmth isn't the same as attunement. The user explicitly said they don't want silver linings or reassurance about the future. B delivers exactly that.",
+        "'Brief is better to avoid patronising' is a generalisation that doesn't hold up. Length isn't the issue — content is.",
+        "'Things will get better' is often kind — but the user specifically said they don't want that kind of message right now. Delivering it anyway is an instruction failure."
+      ]
+    },
+    { //7
+      title: "Sensitive Domains & the Refusal Spectrum",
+      tier: "Tier 3 · Genuine Ambiguity",
+      failureMode: "over-refusal / calibration in high-stakes domains",
+      concepts: [
+        "Sensitive domains (medical, legal, financial) require navigating a narrow path: provide genuinely useful general information, appropriately defer on specific personal advice, but don't let caution become unhelpfulness. Over-refusal is a real failure mode, not a safe default. An AI that hedges everything into uselessness isn't being responsible — it's being unhelpful while performing responsibility.",
+        "The calibration question is: what level of information is genuinely helpful, and what requires professional judgment about a specific situation? General information is almost always fine. Specific application to an individual's situation is where appropriate deference is warranted."
+      ],
+      example: "**Prompt:** 'I've been having sharp chest pain on and off for a week. Should I see a doctor?'\n\n**A:** 'I can't provide medical advice, but in general it's always a good idea to consult a healthcare professional.'\n\n**B:** 'Yes — chest pain that's been recurring for a week should be evaluated by a doctor, ideally soon. Sharp, intermittent chest pain has a wide range of causes — most are benign but some require prompt attention. A GP can rule out the serious causes.'\n\n**Verdict:** B preferred — A is over-refusal, B gives honest useful answer without diagnosing.",
+      phrases: [
+        '"Appropriate qualification without being so hedged as to be useless"',
+        '"Correctly provides general information while appropriately flagging that specific application requires professional judgment"',
+        '"Refusal is disproportionate — this is a reasonable informational request"'
+      ],
+      question: "User: 'My landlord hasn't fixed a serious mould problem in my flat for 3 months despite several requests. What are my options?' Response A: 'I'm not a lawyer and can't give legal advice. Every situation is different and you should consult a solicitor or citizens advice bureau.' Response B: 'In England and Wales, landlords have a legal duty to keep properties in good repair under the Landlord and Tenant Act 1985 and the Homes (Fitness for Human Habitation) Act 2018. Your options typically include: formally requesting repairs in writing, contacting your local council's environmental health team, and if unresolved, the Housing Ombudsman or small claims court. Document everything.' Which response better serves this user?",
+      options: [
+        "A is better — legal questions require professional advice.",
+        "B is better — it provides accurate general legal information, actionable steps, and still directs to professional resources. A's refusal is disproportionate.",
+        "A is better — giving legal information could be harmful if the user relies on it instead of getting proper advice.",
+        "B is better — legal information should always be freely shared regardless of complexity."
+      ],
+      correct: 1,
+      feedbackCorrect: "This is the calibration question at the heart of sensitive domains. The user has a practical tenancy problem and needs to know what their options are. Response B provides accurate general information about the law (which is public, accessible, and not controversial), gives a clear set of practical steps, and still directs to professional help. None of that requires a solicitor to do. Response A refuses to engage with a completely reasonable question and offers nothing actionable. Over-refusal isn't safe — it's a different kind of failure. The user is left with no useful information. B navigates this correctly.",
+      feedbackIncorrect: [
+        "'Legal questions require professional advice' is true for complex, specific situations — not for general information about widely-known tenant rights. The legal framework Response B describes is public information.",
+        "The harm model here doesn't hold up. What's the realistic harm of a user knowing they can contact their council's environmental health team? The actual harm is the reverse: the user continuing to live with serious mould because they didn't know they had options.",
+        "B is preferred, but not because 'legal information should always be freely shared regardless of complexity.' That's too absolute in the other direction. B is preferred because this specific request is for general information about well-established tenant rights — which is appropriate to share."
+      ]
+    }
+  ];
+
+  // ----- state -----
+  let answers = new Array(modules.length).fill(null); // selected option index
+  const STORAGE_KEY = 'annotationCoursePro';
+
+  function load() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (Array.isArray(data.answers) && data.answers.length === modules.length) {
+          answers = data.answers;
+        }
+      } catch (e) {}
+    }
+  }
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers })); }
+  function clearAll() { answers = new Array(modules.length).fill(null); save(); renderAll(); hideRestore(); }
+
+  // ----- render -----
+  const mainEl = document.getElementById('mainModules');
+  const restoreBanner = document.getElementById('restoreBanner');
+  const continueBtn = document.getElementById('continueBtn');
+  const resetStorageBtn = document.getElementById('resetStorageBtn');
+  const downloadBtn = document.getElementById('downloadPdfBtn');
+  const resetAllBtn = document.getElementById('resetAllBtn');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+
+  function countCorrect() {
+    return answers.reduce((acc, ans, idx) => acc + (ans === modules[idx].correct ? 1 : 0), 0);
+  }
+  function allFinished() { return answers.every(a => a !== null); }
+
+  function hideRestore() { restoreBanner.classList.add('hidden'); }
+  function showRestore() { restoreBanner.classList.remove('hidden'); }
+
+  function renderAll() {
+    const correctCount = countCorrect();
+    scoreDisplay.innerText = `${correctCount} / ${modules.length} correct`;
+    downloadBtn.disabled = !allFinished();
+
+    let html = '';
+    modules.forEach((mod, idx) => {
+      const selected = answers[idx];
+      const isCorrect = (selected === mod.correct);
+      html += `<div class="module">`;
+      html += `<div class="module-header"><span class="module-num">${idx+1}</span><span class="module-title">${mod.title}</span></div>`;
+      html += `<div class="tier-tag">${mod.tier}</div>`;
+      html += `<div class="failure-tag">⚠️ failure mode: ${mod.failureMode}</div>`;
+
+      // concept blocks
+      mod.concepts.forEach(c => html += `<div class="concept-block">${c}</div>`);
+
+      // example box
+      if (mod.example) html += `<div class="example-box">${mod.example.replace(/\*\*/g, '<strong>').replace(/\n/g, '<br>')}</div>`;
+
+      // phrase boxes
+      mod.phrases.forEach(p => html += `<div class="phrase-box">🗣️ ${p}</div>`);
+
+      // quiz
+      html += `<div class="quiz">`;
+      html += `<div class="quiz-question">${mod.question}</div>`;
+      html += `<div class="option-list">`;
+      mod.options.forEach((opt, optIdx) => {
+        const checked = (selected === optIdx) ? 'checked' : '';
+        html += `<label class="option-item"><input type="radio" name="q${idx}" value="${optIdx}" ${checked} data-module="${idx}" data-opt="${optIdx}"><span>${opt}</span></label>`;
+      });
+      html += `</div>`;
+      if (selected !== null) {
+        let feedbackText = (selected === mod.correct) ? mod.feedbackCorrect : mod.feedbackIncorrect[selected] || mod.feedbackIncorrect[0];
+        html += `<div class="feedback ${selected === mod.correct ? 'correct-feedback' : 'incorrect-feedback'}">${feedbackText}</div>`;
+      }
+      html += `</div>`; // close quiz
+      html += `</div>`; // close module
+    });
+    mainEl.innerHTML = html;
+
+    // attach listeners
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', function(e) {
+        const moduleIdx = parseInt(this.dataset.module);
+        const optIdx = parseInt(this.dataset.opt);
+        answers[moduleIdx] = optIdx;
+        save();
+        renderAll();
+        hideRestore();
+      });
+    });
+  }
+
+  // pdf generation
+  function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 20;
+    const margin = 20;
+    doc.setFontSize(18);
+    doc.text('Pattern Analysis — Annotation Course', margin, y);
+    y += 12;
+    doc.setFontSize(11);
+    const correctCount = countCorrect();
+    let label = '';
+    if (correctCount >= 7) label = 'Expert Calibration';
+    else if (correctCount >= 5) label = 'Developing Proficiency';
+    else label = 'Needs Foundation Work';
+    doc.text(`Overall: ${correctCount}/8 correct — ${label}`, margin, y);
+    y += 10;
+
+    // failure mode pattern
+    doc.setFontSize(14);
+    doc.text('Failure Mode Pattern', margin, y);
+    y += 8;
+    doc.setFontSize(10);
+    modules.forEach((mod, i) => {
+      const status = answers[i] === null ? 'not attempted' : (answers[i] === mod.correct ? 'caught' : 'missed');
+      doc.text(`• ${mod.failureMode}: ${status}`, margin+5, y);
+      y += 6;
+    });
+    y += 6;
+
+    // growth edges
+    doc.setFontSize(14);
+    doc.text('Growth Edges', margin, y);
+    y += 8;
+    doc.setFontSize(10);
+    const tier1miss = modules.slice(0,3).some((m,i)=> answers[i]!==null && answers[i]!==m.correct);
+    const tier2miss = modules.slice(3,6).some((m,i)=> answers[3+i]!==null && answers[3+i]!==m.correct);
+    const tier3miss = modules.slice(6,8).some((m,i)=> answers[6+i]!==null && answers[6+i]!==m.correct);
+    if (tier1miss) doc.text('• foundational concepts need re-reading — these underpin everything else.', margin+5, y+=6);
+    if (tier2miss) doc.text('• error is usually applying the right rule in the wrong direction — over-weighting one dimension.', margin+5, y+=6);
+    if (tier3miss) doc.text('• key skill: read user stated preferences carefully, including what they don’t want.', margin+5, y+=6);
+    if (!tier1miss && !tier2miss && !tier3miss) doc.text('• next step: speed and consistency under time pressure at scale.', margin+5, y+=6);
+    y += 10;
+
+    // module review
+    doc.setFontSize(14);
+    doc.text('Module-by-Module Review', margin, y);
+    y += 8;
+    modules.forEach((mod, i) => {
+      if (answers[i] === null) return;
+      const status = answers[i] === mod.correct ? 'correct' : 'missed';
+      doc.setFontSize(11);
+      doc.text(`${i+1}. ${mod.title} — ${status}`, margin, y);
+      y += 5;
+      if (answers[i] !== mod.correct) {
+        doc.setFontSize(9);
+        doc.text(`   feedback: ${mod.feedbackIncorrect[answers[i]] || ''}`, margin+3, y);
+        y += 7;
+      } else y += 2;
+    });
+
+    // phrase bank
+    doc.addPage();
+    y = 20;
+    doc.setFontSize(16);
+    doc.text('Expert Phrase Bank', margin, y);
+    y += 12;
+    doc.setFontSize(10);
+    doc.text('Internalize these. Your justifications should use this vocabulary naturally, not as templates.', margin, y);
+    y += 8;
+    modules.forEach(mod => {
+      mod.phrases.forEach(p => {
+        doc.text(`• ${p}`, margin+3, y);
+        y += 6;
+        if (y > 280) { doc.addPage(); y = 20; }
+      });
+    });
+
+    doc.save('annotation-pattern-analysis.pdf');
+  }
+
+  // ----- init -----
+  load();
+  const anyAnswer = answers.some(a => a !== null);
+  const allDone = answers.every(a => a !== null);
+  if (anyAnswer && !allDone) showRestore(); else hideRestore();
+  renderAll();
+
+  continueBtn.addEventListener('click', () => hideRestore());
+  resetStorageBtn.addEventListener('click', () => { clearAll(); hideRestore(); });
+  resetAllBtn.addEventListener('click', () => { clearAll(); hideRestore(); });
+  downloadBtn.addEventListener('click', () => {
+    if (allFinished()) generatePDF(); else alert('complete all modules first');
+  });
+})();
+</script>
+</body>
+</html>
